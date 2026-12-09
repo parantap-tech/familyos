@@ -32,6 +32,67 @@ Financial Data Engine ──Contract A──▶ Context Engine ─────�
 - **Consent.** Arjun's crypto wallet (R018) is marked private. When you view as Rajesh or Priya, it is excluded and the UI says so.
 - **Memory.** Asking about a house stores a family goal. A later "what if father retires?" re-evaluates that goal automatically.
 
+## UI wireframe
+
+Layout of the dashboard at `http://localhost:3000` (`frontend/src/app/page.tsx`, with `AskPanel.tsx` and `ContextGraph.tsx`):
+
+```mermaid
+flowchart TB
+    subgraph HEADER["Header: frontend/src/app/page.tsx"]
+        LOGO["F · FamilyOS"]
+        FAM["Family selector"]
+        PILLS["Status pills: AI mode · Neo4j"]
+        VIEWER["Viewing as: member pills"]
+    end
+
+    subgraph KPI["KPI row: 6 cards"]
+        K1["Family income"]
+        K2["Monthly cash flow"]
+        K3["Investments"]
+        K4["Total assets"]
+        K5["Liabilities"]
+        K6["Net worth + private record count"]
+    end
+
+    GOALS["Remembered family goals chips"]
+
+    subgraph MAIN["Main grid: 7 columns ask · 5 columns context"]
+        subgraph ASK["Ask FamilyOS: AskPanel.tsx"]
+            SUGGEST["Suggested question chips"]
+            CHAT["Chat thread"]
+            ANSWER["Answer card with tabs:<br/>Calculations · Evidence · Assumptions &amp; gaps · Agent trace"]
+            INPUT["Question input + Ask"]
+        end
+
+        subgraph CTX["Context panel"]
+            TABS["Tabs: Family context graph · Members · Memory timeline"]
+            GRAPH["Graph view: ContextGraph.tsx<br/>+ node detail on select"]
+            MEMBERS["Members view: income and holdings per member"]
+            TIMELINE["Timeline view: Simulate new document · Reset demo"]
+        end
+    end
+
+    FOOTER["Footer: disclaimer and pipeline summary"]
+
+    HEADER --> KPI --> GOALS --> MAIN --> FOOTER
+    TABS --> GRAPH
+    TABS --> MEMBERS
+    TABS --> TIMELINE
+    CHAT --> ANSWER
+    SUGGEST --> INPUT
+    INPUT --> CHAT
+```
+
+| Region | Component | Data source (`frontend/src/lib/api.ts`) |
+|---|---|---|
+| Header and viewer switch | `app/page.tsx` | `families()`, `health()` |
+| KPI row and goals | `app/page.tsx` | `overview(viewer)` |
+| Ask panel | `components/AskPanel.tsx` | `ask(question, member_id, history)` |
+| Context graph | `components/ContextGraph.tsx` | `graph(viewer)` |
+| Members and timeline | `app/page.tsx` | `overview(viewer)`, `context(viewer)` |
+
+Switching the **Viewing as** member re-fetches overview, graph and context for that member, so private records are filtered on the server.
+
 ## Live mutual-fund demo (no MF Engine needed)
 
 ```bash

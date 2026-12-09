@@ -1,0 +1,63 @@
+{
+  "_comment": "Intern tool policy. Anything not listed in allow is denied. MCP names are from mf-engine-v2 src/mcp tool definitions; REST paths are from src/modules/cas/cas.routes.ts (mount prefix not verified). Verify against a live tools/list before relying on it. No UCC-creation tool was found in the source, so UCC creation is blocked by policy, not by a tool name.",
+  "allow": [
+    "get_financial_plan",
+    "list_financial_plans",
+    "explain_goal",
+    "compute_financial_plan",
+    "preview_financial_plan",
+    "add_goal",
+    "update_goal",
+    "remove_goal",
+    "update_financial_plan_section",
+    "getRiskQuestionnaire",
+    "submitRiskProfile",
+    "getInvestorRiskSupport",
+    "getRiskProfileStatus",
+    "getInvestorProfile",
+    "findClient",
+    "getBankAndMandateStatus",
+    "getMandateApprovalLink",
+    "getPortfolioHealthScore",
+    "getPortfolioAnalytics",
+    "getPortfolioAllocationAnalysis",
+    "getPortfolioXray",
+    "getPortfolioStressTest",
+    "getPortfolioFactorExposure",
+    "getRedemptionRecommendations",
+    "getTaxAwareRedemptionPlan",
+    "getBucketRecommendations",
+    "getRebalancePlan",
+    "getSipProjection",
+    "getPortfolioEarlySignals",
+    "getDematHoldings",
+    "getCasImportHistory",
+    "searchSchemes",
+    "getSchemeMaster",
+    "getNavHistory",
+    "getPerformance",
+    "getRiskMeasures",
+    "getFundOverlap"
+  ],
+  "block": [
+    "stageBucketPurchaseCart",
+    "stageCartTransaction",
+    "stageDirectLumpsumCart",
+    "stageCartTransactionSupport",
+    "previewCartTransaction",
+    "previewCartTransactionSupport",
+    "import_orders",
+    "draftRtaRequest",
+    "askMfapis",
+    "requestReport"
+  ],
+  "rest_allow": [
+    "POST /cas/format (parse to the format only; no database writes found)",
+    "POST /cas/ai/parse (parse and log the parse event; no wallet debit found)",
+    "GET /cas/recent-parses (read the parse log)"
+  ],
+  "rest_block": [
+    "POST /cas/import (creates investors, users, identifiers and emails, and imports orders)",
+    "POST /cas (parse that debits the partner's CAS_PARSER wallet; use /cas/ai/parse instead)"
+  ]
+}
